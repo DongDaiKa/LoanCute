@@ -1,13 +1,9 @@
-KINH TẾ VI MÔ • ÔN THI CỦA BÉ LOAN
-
-1. Đưa web lên GitHub Pages
-Giải nén ZIP. Tạo repository mới, ví dụ Kinh-Te-Vi-Mo. Upload index.html và config.js ngay thư mục gốc, giữ hai file cạnh nhau. Trong Settings > Pages chọn Deploy from a branch, main, / (root), Save. Không cần máy chủ PHP. Tránh ghi đè trang cũ.
-Mở trang qua HTTPS. Đăng nhập bằng tài khoản và mật khẩu bạn đã yêu cầu. Đây chỉ là màn hình chào của web tĩnh, ai có mã web cũng đọc được ngân hàng câu hỏi. Không dùng mật khẩu này cho dữ liệu đám mây.
-Chỉnh tên, thời gian, số câu, đảo câu và hiệu ứng trong config.js.
-
-2. Luyện và thi
-Ôn tập hiện kết quả ngay và khóa lựa chọn. Thi thử cho phép đổi đáp án đến lúc nộp. Phím 1–4 chọn đáp án, mũi tên chuyển câu. Nút sao đánh dấu. Đề nhanh chọn 12 câu mỗi chương. Chọn chương riêng và bấm Bắt đầu để dùng số câu tùy chỉnh. Đồng hồ vẫn chạy khi rời trang. Lịch sử giữ tối đa 100 bài gần nhất, xếp hạng theo điểm. Tránh xóa dữ liệu trình duyệt khi chưa sao lưu.
-305 câu từ chương I, II, III, IV, VI. Không có chương V. Đáp án tham khảo tự giải, chưa có khóa chính thức. Đã lược bỏ trường thông tin cá nhân, lựa chọn phụ và chuẩn hóa công thức. Câu II-57 không tính điểm vì thiếu đáp án phù hợp. Một số câu mơ hồ có ghi chú sau khi trả lời.
+LOANCUTE V2
+Giải nén và đưa toàn bộ 6 file web cùng cấp vào thư mục gốc DongDaiKa/LoanCute trên nhánh main. Không cần đưa file hướng dẫn này lên GitHub. Nếu đã chỉnh config.js trên web, giữ cấu hình Firebase riêng của bạn. Mở lại trang bằng Ctrl + F5. Đăng nhập như V1.
+Bấm tên môn ở trang chủ để đổi môn. Mỗi môn lưu lịch sử, bài dở và câu sai riêng. Trong Phạm vi chọn nhiều chương rồi tích các chương và bấm Bắt đầu. Nút đề nhanh luôn trộn 60 câu của cả môn. Chọn 0 phút để không giới hạn thời gian.
+305 câu Vi mô từ V1 (không có chương V), 201 câu TTHCM chương I đến IV từ TTHCM_V2. Đáp án tham khảo, chưa xác minh độc lập. Xem lại sau khi làm bài. Một số bài tính có giải thích. Mục Giao diện cho phép sao lưu và khôi phục riêng từng môn. Chỉ nhập bản sao lưu của chính mình. Sửa câu hỏi, ảnh nền, sổ tay và cài đặt chỉ áp dụng trên máy. Sửa câu có thể ảnh hưởng phần xem lại lịch sử. XP dựa trên 100 bài gần nhất.
+Để dùng ngoại tuyến, truy cập qua HTTPS khi có mạng ít nhất một lần rồi tải lại trang. Không dùng chức năng đồng bộ khi ngoại tuyến.
+Đồng bộ Firebase là tùy chọn. Dữ liệu lưu bên dưới users/UID/micro và users/UID/tthcm. Nếu từng dùng V1, hãy sao lưu trước, kết nối lần đầu từ máy có dữ liệu đầy đủ. V2 không tự chuyển bản Firebase cũ. Kết nối lại cho từng môn sau khi chuyển. Không thao tác trên hai máy đồng thời.
 
 3. Bật đồng bộ lần đầu (không bắt buộc để thi)
 Vào https://console.firebase.google.com/ tạo dự án, thêm ứng dụng Web (biểu tượng </>). Trong Authentication > Sign-in method bật Email/Password. Trong Users thêm một người dùng với email và mật khẩu riêng đủ mạnh, sao chép UID của người dùng đó.
