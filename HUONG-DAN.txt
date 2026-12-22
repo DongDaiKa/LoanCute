@@ -1,0 +1,26 @@
+KINH TẾ VI MÔ • ÔN THI CỦA BÉ LOAN
+
+1. Đưa web lên GitHub Pages
+Giải nén ZIP. Tạo repository mới, ví dụ Kinh-Te-Vi-Mo. Upload index.html và config.js ngay thư mục gốc, giữ hai file cạnh nhau. Trong Settings > Pages chọn Deploy from a branch, main, / (root), Save. Không cần máy chủ PHP. Tránh ghi đè trang cũ.
+Mở trang qua HTTPS. Đăng nhập bằng tài khoản và mật khẩu bạn đã yêu cầu. Đây chỉ là màn hình chào của web tĩnh, ai có mã web cũng đọc được ngân hàng câu hỏi. Không dùng mật khẩu này cho dữ liệu đám mây.
+Chỉnh tên, thời gian, số câu, đảo câu và hiệu ứng trong config.js.
+
+2. Luyện và thi
+Ôn tập hiện kết quả ngay và khóa lựa chọn. Thi thử cho phép đổi đáp án đến lúc nộp. Phím 1–4 chọn đáp án, mũi tên chuyển câu. Nút sao đánh dấu. Đề nhanh chọn 12 câu mỗi chương. Chọn chương riêng và bấm Bắt đầu để dùng số câu tùy chỉnh. Đồng hồ vẫn chạy khi rời trang. Lịch sử giữ tối đa 100 bài gần nhất, xếp hạng theo điểm. Tránh xóa dữ liệu trình duyệt khi chưa sao lưu.
+305 câu từ chương I, II, III, IV, VI. Không có chương V. Đáp án tham khảo tự giải, chưa có khóa chính thức. Đã lược bỏ trường thông tin cá nhân, lựa chọn phụ và chuẩn hóa công thức. Câu II-57 không tính điểm vì thiếu đáp án phù hợp. Một số câu mơ hồ có ghi chú sau khi trả lời.
+
+3. Bật đồng bộ lần đầu (không bắt buộc để thi)
+Vào https://console.firebase.google.com/ tạo dự án, thêm ứng dụng Web (biểu tượng </>). Trong Authentication > Sign-in method bật Email/Password. Trong Users thêm một người dùng với email và mật khẩu riêng đủ mạnh, sao chép UID của người dùng đó.
+Tạo Realtime Database ở chế độ khóa (Locked). Trong Rules thay UID_CUA_BAN bằng UID vừa chép ở cả hai vị trí rồi Publish quy tắc sau trên cơ sở dữ liệu mới dành riêng cho ứng dụng này.
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.uid === 'UID_CUA_BAN'",
+        ".write": "auth != null && auth.uid === $uid && auth.uid === 'UID_CUA_BAN'"
+      }
+    }
+  }
+}
+Chép URL https của Realtime Database vào databaseURL và apiKey từ Project settings > General > Your apps > SDK setup and configuration vào config.js. Đẩy lại config.js lên GitHub. Không đưa mật khẩu hay khóa service account lên GitHub.
+Trên máy đang có dữ liệu, đăng nhập web, chọn Giao diện > Đồng bộ thiết bị, nhập email và mật khẩu Firebase rồi Kết nối. Đợi báo đã đồng bộ. Kết nối tương tự trên thiết bị thứ hai, đồng ý tải bản đám mây. Khi kết nối lại, bản trên mạng sẽ thay dữ liệu cục bộ nếu bạn xác nhận, không tự gộp hai lịch sử. Nếu có bài mới chỉ lưu trên máy thì bấm Hủy để giữ bản máy. Nên kết nối trước khi làm bài, chỉ thao tác trên một máy mỗi lần, luôn chờ báo đã đồng bộ trước khi đóng. Đồng bộ lịch sử, bài đang làm, câu sai và dấu sao. Không đồng bộ giao diện hoặc phiên đăng nhập.
