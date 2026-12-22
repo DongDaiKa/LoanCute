@@ -10,3 +10,9 @@ window.CFG = {
   apiKey: "",
   databaseURL: ""
 };
+
+// Bạn có thể thêm video vào danh sách mặc định, mỗi dòng là một cặp mã và tên.
+// Mã video nằm sau ?v= trong đường dẫn YouTube.
+window.CFG.youtube = [
+  // ["jfKfPfyJRdk","Nhạc học bài"],
+];
